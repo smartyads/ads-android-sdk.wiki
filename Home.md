@@ -75,7 +75,7 @@ Make sure that `xmlns:smartyads="http://schemas.android.com/apk/res-auto"` was a
 Also add banner_id to strings.xml
 `<string name="banner_id">{your_banner_id_here}</string>`
 
-Finaly, call `BannerContainer#showOnLoad()`
+Finally, call `BannerContainer#showOnLoad()`
 ```java
 BannerContainer bannerContainer = (BannerContainer) findViewById(R.id.banner_container);
 bannerContainer.loadAd();
