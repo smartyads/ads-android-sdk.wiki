@@ -9,7 +9,13 @@ Just a few steps to start:
 
 2. Confirm your registration by clicking the confirmation link on the email.
 
-3. Create your first mobile inventory on platform and after it's approval, you can proceed with adding placements.
+3. Create your first mobile inventory, it should be reviewed and approved.
+
+4. After this, you will be granted access to create placements for your inventory, Add Placement button should become clickable.  
+
+5. Click on Add Placement, add the targeting options, floor price and size of your placement, then save your changes.
+
+6. Please note the _**Placement ID**(e.g., ID#1234)_ below it's title. It will be used later in your code to initialize ad container.
 
 # Installation
 * Download aar lib: ad-container-release.aar
