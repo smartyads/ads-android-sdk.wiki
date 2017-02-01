@@ -4,8 +4,8 @@ SmartyAds in-app advertising SDK requires _**Android SDK version 14 or higher**_
 #Getting Started
 Just a few steps to start:
 1. Register your account on [SmartyAds Supply Side Platfrom](http://ssp.smartyads.com/).
-2. Confirm your registration by clicking the confirmation link on the email.
-3. Create your first mobile inventory on platform and after it's approval, you can proceed with adding placements.
+1. Confirm your registration by clicking the confirmation link on the email.
+1. Create your first mobile inventory on platform and after it's approval, you can proceed with adding placements.
 
 # Installation
 * Download aar lib: ad-container-release.aar
