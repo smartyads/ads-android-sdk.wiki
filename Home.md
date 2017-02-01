@@ -1,6 +1,6 @@
 # Requirements
 SmartyAds SDK requires Android SDK version 14 or higher.
-To show ads, you must have a valid SmartyAds placement ID. How to create placement ID follow by the [link](http://beta.ssp.smartyads.com/).
+To show ads, you need to have a valid SmartyAds placement ID. How to create placement ID follow by the [link](http://beta.ssp.smartyads.com/).
 
 # Installation
 * Download aar lib: ad-container-release.aar
