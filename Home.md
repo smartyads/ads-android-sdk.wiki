@@ -42,13 +42,21 @@ SmartyAds SDK already has the following normal permissions required by the SDK:
 * `<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>`
 * `<uses-permission android:name="android.permission.INTERNET" />`
 
+# Setting up required parameters in _strings.xml_
 
-# Set the distribution type(**required by SDK**) in your _strings.xml_ file:
+Set the app distribution type(**required by SDK**) in your _strings.xml_ file:
+
 `<integer name="distribution_type">{0|1}</integer>`
 
 where:
 * 0 - app is free
 * 1 - the app is a paid version
+Now, add the banner_id to _strings.xml_
+
+`<string name="banner_id">{**your_banner_id_here**}</string>`
+
+e.g, 
+`<string name="banner_id">{_1234_}</string>`
 
 # Initialize SmartyAds SDK
 Extend android.app.Application class, override #attachBaseContext(Context) method and call com.smartyads.SmartyAds#init(Context) method as shown below:
@@ -86,9 +94,6 @@ Where
 * `smartyads:banner_height="250dp"` - placement height
 
 Make sure that `xmlns:smartyads="http://schemas.android.com/apk/res-auto"` was added to your root layout
-
-Also add banner_id to strings.xml
-`<string name="banner_id">{your_banner_id_here}</string>`
 
 Finally, call `BannerContainer#showOnLoad()`
 ```java
