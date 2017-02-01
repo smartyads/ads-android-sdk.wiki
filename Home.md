@@ -53,8 +53,9 @@ where:
 * 1 - the app is a paid version
 Now, add the banner_id to _strings.xml_
 
-`<string name="banner_id">{**your_banner_id_here**}</string>`
+`<string name="banner_id">{your_banner_id_here}</string>`
 
+Important! Do not forget to replace the **your_banner_id_here** with placement ID from the Platform(Step 6 of the Getting Started section)
 e.g, 
 `<string name="banner_id">{_1234_}</string>`
 
