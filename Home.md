@@ -60,7 +60,7 @@ Do not forget to replace the **your_banner_id_here** with placement ID from the 
 
 e.g,  `<string name="banner_id">{1234}</string>`
 
-# Initialize SmartyAds SDK
+# Initializing SmartyAds SDK
 Extend android.app.Application class, override #attachBaseContext(Context) method and call com.smartyads.SmartyAds#init(Context) method as shown below:
 ```java
 public class SampleApp extends Application {
@@ -91,7 +91,7 @@ You can configure your banner ad view using XML:
 </LinearLayout>
 ```
 Where
-* `smartyads:bannerId="@string/banner_id"` - placement Id that you received when you had created new inventory http://beta.ssp.smartyads.com/publisher/inventory
+* `smartyads:bannerId="@string/banner_id"` - **placement ID** you received
 * `smartyads:banner_width="300dp"` - placement width
 * `smartyads:banner_height="250dp"` - placement height
 
@@ -103,7 +103,7 @@ BannerContainer bannerContainer = (BannerContainer) findViewById(R.id.banner_con
 bannerContainer.loadAd();
 ```
 
-Also, there is alternative method `BannerContainer#showOnLoad(BannerOnLoadListener)` that would be useful if you want to know whether banner was loaded successfully or not
+There is an alternative method `BannerContainer#showOnLoad(BannerOnLoadListener)` that would be useful if you want to know whether banner was loaded successfully or not.
 
 ```java
 bannerContainer.loadAd(new BannerOnLoadListener() {
@@ -128,3 +128,10 @@ protected void onDestroy() {
     super.onDestroy();
 }
 ```
+
+# Contact Us
+Repository maintainer: serhii@smartyads.com
+
+Partnership, legal issues, other inquiries: publishers@smartyads.com
+
+https://smartyads.com
