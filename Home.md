@@ -5,7 +5,7 @@ SmartyAds in-app advertising SDK requires _**Android SDK version 14 or higher**_
 
 Just a few steps to start:
 
-1. Register your account on [SmartyAds Supply Side Platfrom](http://ssp.smartyads.com/login).
+1. Register your account on [**SmartyAds Supply Side Platfrom**](http://ssp.smartyads.com/login).
 
 2. Confirm your registration by clicking the confirmation link on the email.
 
@@ -36,14 +36,14 @@ Edit your Android manifest to include the following (optional but recommended) p
 </manifest>
 ```
 
-SmartyAds SDK already has the next normal permissions that are required by the SDK:
+SmartyAds SDK already has the following normal permissions required by the SDK:
 
 * `<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>`
 * `<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>`
 * `<uses-permission android:name="android.permission.INTERNET" />`
 
 
-# Set required Strings
+# Set the distribution type(**required by SDK**) in your _strings.xml_ file:
 `<integer name="distribution_type">{0|1}</integer>`
 
 where:
