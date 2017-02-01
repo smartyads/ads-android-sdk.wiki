@@ -1,7 +1,7 @@
 # Requirements
 SmartyAds in-app advertising SDK requires _**Android SDK version 14 or higher**_.
 
-#Getting Started
+## Getting Started
 
 Just a few steps to start:
 
@@ -17,13 +17,13 @@ Just a few steps to start:
 
 6. Please note the _**Placement ID**(e.g., ID#1234)_ below it's title. It will be used later in your code to initialize ad container.
 
-# Installation
+## Installation
 * Download aar lib: ad-container-release.aar
 * In Android studio: File -> New -> New Module and choose Import .jar/.aar Package, press next
 * File name: path to aar
 * File -> Project Structure -> {your_module_tab} -> dependencies and add just imported module as dependency
 
-# Setup App Permissions (optional)
+## Setup App Permissions (optional)
 Edit your Android manifest to include the following (optional but recommended) permissions:   
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -42,7 +42,7 @@ SmartyAds SDK already has the following normal permissions required by the SDK:
 * `<uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>`
 * `<uses-permission android:name="android.permission.INTERNET" />`
 
-# Setting up required parameters in _strings.xml_
+## Setting up required parameters in _strings.xml_
 
 Set the app distribution type(**required by SDK**) in your _strings.xml_ file:
 
@@ -56,12 +56,12 @@ Now, add the banner_id to _strings.xml_
 
 `<string name="banner_id">{your_banner_id_here}</string>`
 
-## Important!
+### Important!
 Do not forget to replace the **your_banner_id_here** with placement ID from the Platform(Step 6 of the Getting Started section)
 
 e.g,  `<string name="banner_id">{1234}</string>`
 
-# Initializing SmartyAds SDK
+## Initializing SmartyAds SDK
 Extend android.app.Application class, override #attachBaseContext(Context) method and call com.smartyads.SmartyAds#init(Context) method as shown below:
 ```java
 public class SampleApp extends Application {
@@ -72,7 +72,7 @@ public class SampleApp extends Application {
     }
 }
 ```
-# Show Banners 
+## Show Banners 
 You can configure your banner ad view using XML:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -120,7 +120,7 @@ bannerContainer.loadAd(new BannerOnLoadListener() {
         });
 ```
 
-Also, dont forget to call BannerContainer#destroyContainer() in Activity#onDestroy() method to prevent memory leaks
+Also, do not forget to call BannerContainer#destroyContainer() in Activity#onDestroy() method to prevent memory leaks
 
 ```java
 @Override
@@ -130,8 +130,8 @@ protected void onDestroy() {
 }
 ```
 
-# Contact Us
-Repository maintainer: serhii@smartyads.com
+### Contact Us
+Repo maintainer: serhii@smartyads.com
 
 Partnership, legal issues, other inquiries: publishers@smartyads.com
 
