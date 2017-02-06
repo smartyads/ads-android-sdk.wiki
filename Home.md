@@ -7,7 +7,7 @@ Just a few steps to start:
 
 1. Register your account on [**SmartyAds Supply Side Platfrom**](http://ssp.smartyads.com/login).
 
-2. Confirm your registration by clicking the confirmation link on the email.
+2. Confirm your registration by following the confirmation link sent via email
 
 3. Create your first mobile inventory, it should be reviewed and approved.
 
@@ -15,7 +15,7 @@ Just a few steps to start:
 
 5. Click on Add Placement, add the targeting options, floor price and size of your placement, then save your changes.
 
-6. Please note the _**Placement ID**(e.g., ID#1234)_ below it's title. It will be used later in your code to initialize ad container.
+6. Please note the _**Placement ID**(e.g., ID#1234)_ below it's title. It will be used later in your code to initialize the ad container.
 
 ## Installation
 * Download aar lib: ad-container-release.aar
@@ -57,7 +57,7 @@ Now, add the banner_id to _strings.xml_
 `<string name="banner_id">{your_banner_id_here}</string>`
 
 ### Important!
-Do not forget to replace the **your_banner_id_here** with placement ID from the Platform(Step 6 of the Getting Started section)
+Do not forget to replace the **your_banner_id_here** with the placement ID from the Platform(Step 6 of the Getting Started section)
 
 e.g,  `<string name="banner_id">{1234}</string>`
 
@@ -92,7 +92,7 @@ You can configure your banner ad view using XML:
 </LinearLayout>
 ```
 Where
-* `smartyads:bannerId="@string/banner_id"` - **placement ID** you received
+* `smartyads:bannerId="@string/banner_id"` - the **placement ID** you received
 * `smartyads:banner_width="300dp"` - placement width
 * `smartyads:banner_height="250dp"` - placement height
 
@@ -104,7 +104,7 @@ BannerContainer bannerContainer = (BannerContainer) findViewById(R.id.banner_con
 bannerContainer.loadAd();
 ```
 
-There is an alternative method `BannerContainer#showOnLoad(BannerOnLoadListener)` that would be useful if you want to know whether banner was loaded successfully or not.
+There is an alternative method `BannerContainer#showOnLoad(BannerOnLoadListener)` that would be useful if you want to know whether a banner was loaded successfully or not.
 
 ```java
 bannerContainer.loadAd(new BannerOnLoadListener() {
