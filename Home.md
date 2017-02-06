@@ -18,7 +18,7 @@ Just a few steps to start:
 6. Please note the _**Placement ID**(e.g., ID#1234)_ below it's title. It will be used later in your code to initialize the ad container.
 
 ## Installation
-* Download aar lib: ad-container-release.aar
+* Download aar lib: [ad-container-release.aar](https://github.com/smartyads/ads-android-sdk/tree/master/ad-container)
 * In Android studio: File -> New -> New Module and choose Import .jar/.aar Package, press next
 * File name: path to aar
 * File -> Project Structure -> {your_module_tab} -> dependencies and add just imported module as dependency
