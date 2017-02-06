@@ -130,6 +130,13 @@ protected void onDestroy() {
 }
 ```
 
+## Rendering Problems in Android Studio
+In case you got rendering problems(VerifyError) in Preview mode, add `-noverify` VM option to Android Studio:
+ * Menu _Help_ -> _Edit Custom VM Options..._
+ * Add _-noverify_ key
+ * Restart Android Studio
+
+
 ### Contact Us
 Repo maintainer: serhii@smartyads.com
 
