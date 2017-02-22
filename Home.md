@@ -11,7 +11,7 @@ Just a few steps to start:
 
 3. Create your first mobile inventory, it should be reviewed and approved.
 
-4. After this, you will be granted access to create placements for your inventory, Add Placement button should become clickable.  
+4. After this, you will be granted access to create placements for your inventory, Add Placement button should become clickable.
 
 5. Click on Add Placement, add the targeting options, floor price and size of your placement, then save your changes.
 
@@ -24,14 +24,14 @@ Just a few steps to start:
 * File -> Project Structure -> {your_module_tab} -> dependencies and add just imported module as dependency
 
 ## Setup App Permissions (optional)
-Edit your Android manifest to include the following (optional but recommended) permissions:   
+Edit your Android manifest to include the following (optional but recommended) permissions:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.smartyads.sampleapp">
-    
+
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />  <!-- Grants the SDK permission to access a more accurate location based on GPS -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- Grants the SDK permission to access approximate location based on cell tower -->
- 
+
 	<!-- your app description -->
 </manifest>
 ```
@@ -72,22 +72,24 @@ public class SampleApp extends Application {
     }
 }
 ```
-## Show Banners 
+## Show Banners
 You can configure your banner ad view using XML:
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout 
+<LinearLayout
    xmlns:android="http://schemas.android.com/apk/res/android"
    xmlns:smartyads="http://schemas.android.com/apk/res-auto">
 
-	<com.smartyads.adcontainer.BannerContainer
-    	android:id="@+id/banner_container"
-    	android:layout_width="wrap_content"
-    	android:layout_height="wrap_content"
+   <com.smartyads.adcontainer.BannerContainer
+        android:id="@+id/banner_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
 
-    	smartyads:bannerId="@string/banner_id"
-    	smartyads:banner_width="300dp"
-    	smartyads:banner_height="250dp"/>
+        smartyads:bannerId="@string/banner_id"
+        smartyads:banner_width="300dp"
+        smartyads:banner_height="250dp"
+        smartyads:refreshTime="20"
+        />
 
 </LinearLayout>
 ```
@@ -95,38 +97,96 @@ Where
 * `smartyads:bannerId="@string/banner_id"` - the **placement ID** you received
 * `smartyads:banner_width="300dp"` - placement width
 * `smartyads:banner_height="250dp"` - placement height
+* `smartyads:refreshTime="20"` - Optional. Time in seconds after which the banner will expire and will be reloaded automatically. By default 20 sec.
 
 Make sure that `xmlns:smartyads="http://schemas.android.com/apk/res-auto"` was added to your root layout
 
-Finally, call `BannerContainer#showOnLoad()`
+Finally, call `BannerContainer#loadAd()`
 ```java
 BannerContainer bannerContainer = (BannerContainer) findViewById(R.id.banner_container);
 bannerContainer.loadAd();
 ```
 
-There is an alternative method `BannerContainer#showOnLoad(BannerOnLoadListener)` that would be useful if you want to know whether a banner was loaded successfully or not.
+There is an alternative method `BannerContainer#loadAd(BannerOnLoadListener)` that would be useful if you want to show a banner manually at specific time or you just want to know whether the banner was loaded successfully or not.
 
 ```java
 bannerContainer.loadAd(new BannerOnLoadListener() {
-            @Override
-            public void onSuccess() {
-                Log.d("YOUR_TAG","Banner succesfully loaded");
-            }
+    @Override
+    public void onSuccess() {
+        Log.d("YOUR_TAG","Banner succesfully loaded");
+        bannerContainer.showAd();
+    }
 
-            @Override
-            public void onFailure(Exception e) {
-                Log.e("YOUR_TAG","Cannot load ad: " + e.getMessage());
-            }
-        });
+    @Override
+    public void onFailure(Exception e) {
+        Log.e("YOUR_TAG","Cannot load ad: " + e.getMessage());
+    }
+});
 ```
 
-Also, do not forget to call BannerContainer#destroyContainer() in Activity#onDestroy() method to prevent memory leaks
+Also, do not forget to call BannerContainer#destroy() in Activity#onDestroy() method to prevent memory leaks
 
 ```java
 @Override
 protected void onDestroy() {
-    bannerContainer.destroyContainer();
+    bannerContainer.destroy();
     super.onDestroy();
+}
+```
+
+## Show Interstitial
+To show interstitial you just need to initialize ad container and call InterstitialAdContainer#loadAd() method as shown in example below
+```java
+public class MainActivity extends AppCompatActivity {
+    private InterstitialAdContainer interstitial;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
+        interstitial.loadAd();
+    }
+
+    @Override
+    protected void onDestroy() {
+        bannerContainer.destroy();
+        super.onDestroy();
+    }
+}
+```
+where _R.string.banner_id_ - your interstitial id(see [#important](#important))
+
+Also, you can use `InterstitialAdContainer#loadAd(BannerOnLoadListener)` method if you want to show interstitial manually at specific time.
+```java
+public class MainActivity extends AppCompatActivity {
+    private InterstitialAdContainer interstitial;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
+        interstitial.loadAd(new BannerOnLoadListener() {
+            @Override
+            public void onSuccess() {
+                interstitial.showAd();
+            }
+
+            @Override
+            public void onFailure(Exception e) {
+                Log.e("YOUR_TAG", "Cannot load interstitial, reason: " + e.getMessage());
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        bannerContainer.destroy();
+        super.onDestroy();
+    }
 }
 ```
 
