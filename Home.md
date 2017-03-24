@@ -85,7 +85,7 @@ You can configure your banner ad view using XML:
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
 
-        smartyads:bannerId="@string/banner_id"
+        smartyads:adContainerId="@string/banner_id"
         smartyads:banner_width="300dp"
         smartyads:banner_height="250dp"
         smartyads:refreshTime="20"
@@ -94,7 +94,7 @@ You can configure your banner ad view using XML:
 </LinearLayout>
 ```
 Where
-* `smartyads:bannerId="@string/banner_id"` - the **placement ID** you received
+* `smartyads:adContainerId="@string/banner_id"` - the **placement ID** you received
 * `smartyads:banner_width="300dp"` - placement width
 * `smartyads:banner_height="250dp"` - placement height
 * `smartyads:refreshTime="20"` - Optional. Time in seconds after which the banner will expire and will be reloaded automatically. By default 20 sec.
@@ -124,35 +124,18 @@ bannerContainer.loadAd(new BannerOnLoadListener() {
 });
 ```
 
-Also, do not forget to call BannerContainer#destroy() in Activity#onDestroy() method to prevent memory leaks
-
-```java
-@Override
-protected void onDestroy() {
-    bannerContainer.destroy();
-    super.onDestroy();
-}
-```
-
 ## Show Interstitial
 To show interstitial you just need to initialize ad container and call InterstitialAdContainer#loadAd() method as shown in example below
 ```java
 public class MainActivity extends AppCompatActivity {
-    private InterstitialAdContainer interstitial;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
+        InterstitialAdContainer interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
         interstitial.loadAd();
-    }
-
-    @Override
-    protected void onDestroy() {
-        bannerContainer.destroy();
-        super.onDestroy();
     }
 }
 ```
@@ -161,15 +144,14 @@ where _R.string.banner_id_ - your interstitial id(see [#important](#important))
 Also, you can use `InterstitialAdContainer#loadAd(BannerOnLoadListener)` method if you want to show interstitial manually at specific time.
 ```java
 public class MainActivity extends AppCompatActivity {
-    private InterstitialAdContainer interstitial;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
-        interstitial.loadAd(new BannerOnLoadListener() {
+        final InterstitialAdContainer interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
+        interstitial.loadAd(new InterstitialListener() {
             @Override
             public void onSuccess() {
                 interstitial.showAd();
@@ -179,13 +161,12 @@ public class MainActivity extends AppCompatActivity {
             public void onFailure(Exception e) {
                 Log.e("YOUR_TAG", "Cannot load interstitial, reason: " + e.getMessage());
             }
-        });
-    }
 
-    @Override
-    protected void onDestroy() {
-        bannerContainer.destroy();
-        super.onDestroy();
+            @Override
+            public void closed() {
+                Log.d("YOUR_TAG", "Tnterstitial closed");
+            }
+        });
     }
 }
 ```
