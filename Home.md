@@ -170,6 +170,26 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
+## Ads caching configuration
+By default caching allowed for all containers(recommended option).
+If you want to disable ads caching use SdkConfig class as shown below:
+```java
+public class SampleApp extends Application {
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        SdkConfig.getConfigBuilder(base)
+                        .setCacheEnabled(true)
+                        .excludeCachingFor(
+                                getString(R.string.banner_id)
+                        ).apply();
+        SmartyAds.init(base);
+    }
+}
+```
+To disable caching for separate containers use _SdkConfig.Builder#excludeCachingFor(Collection<String>)_
+
+To disable caching for all containers use _SdkConfig.Builder#setCacheEnabled(false)_
 
 ## Rendering Problems in Android Studio
 In case you got rendering problems(VerifyError) in Preview mode, add `-noverify` VM option to Android Studio:
