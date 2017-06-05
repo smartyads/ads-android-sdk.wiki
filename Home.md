@@ -5,7 +5,7 @@ SmartyAds in-app advertising SDK requires _**Android SDK version 14 or higher**_
 
 Just a few steps to start:
 
-1. Register your account on [**SmartyAds Supply Side Platfrom**](http://ssp.smartyads.com/login).
+1. Register your account on [**SmartyAds Supply Side Platform**](http://ssp.smartyads.com/login).
 
 2. Confirm your registration by following the confirmation link sent via email
 
@@ -62,13 +62,13 @@ Do not forget to replace the **your_banner_id_here** with the placement ID from 
 e.g,  `<string name="banner_id">{1234}</string>`
 
 ## Initializing SmartyAds SDK
-Extend android.app.Application class, override #attachBaseContext(Context) method and call com.smartyads.SmartyAds#init(Context) method as shown below:
+Extend android.app.Application class, override #attachBaseContext(Context) method and call com.smartyads.Ads#init(Context) method as shown below:
 ```java
 public class SampleApp extends Application {
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
-        SmartyAds.init(base);
+        Ads.init(base);
     }
 }
 ```
@@ -134,27 +134,42 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        InterstitialAdContainer interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
-        interstitial.loadAd();
+        if(savedInstanceState == null){//activity first time showing condition
+            new InterstitialAdContainer(this, getString(R.string.banner_id))
+                    .interstitial.loadAd();//interstitial will be shown as soon as ad will be loaded
+        }
     }
 }
 ```
-where _R.string.banner_id_ - your interstitial id(see [#important](#important))
+where **R.string.banner_id** - your interstitial id(see [#important](#important))
+**Note:**
 
 Also, you can use `InterstitialAdContainer#loadAd(BannerOnLoadListener)` method if you want to show interstitial manually at specific time.
 ```java
 public class MainActivity extends AppCompatActivity {
+
+    private Button showAdButton;
+    private InterstitialAdContainer interstitial;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        final InterstitialAdContainer interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
+        showAdButton = (Button) findViewById(R.id.show_ad);
+        showAdButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(interstitialContainer.isLoaded())
+                    interstitialContainer.showAd();
+            }
+        });
+
+        interstitial = new InterstitialAdContainer(this, getString(R.string.banner_id));
         interstitial.loadAd(new InterstitialListener() {
             @Override
             public void onSuccess() {
-                interstitial.showAd();
+                Log.e("YOUR_TAG", "Ad loaded");
             }
 
             @Override
@@ -164,12 +179,68 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void closed() {
-                Log.d("YOUR_TAG", "Tnterstitial closed");
+                Log.d("YOUR_TAG", "Interstitial closed");
             }
         });
     }
 }
 ```
+## Show Vast(Video ad)
+Update your `AndroidManifest.xml` with new permission `WRITE_EXTERNAL_STORAGE`
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.smartyads.sampleapp">
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- Required. Allows an application to write to external storage. -->
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />  <!-- Optional. Grants the SDK permission to access a more accurate location based on GPS -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- Optional. Grants the SDK permission to access approximate location based on cell tower -->
+
+	<!-- your app description -->
+</manifest>
+```
+The usage of VideoContainer exactly the same as the usage of [InterstitialAdContainer](#show-interstitial)):
+```java
+public class MainActivity extends AppCompatActivity {
+
+    private Button showAdButton;
+    private VideoContainer videoContainer;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        showAdButton = (Button) findViewById(R.id.show_ad);
+        showAdButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(videoContainer.isLoaded())
+                    videoContainer.showAd();
+            }
+        });
+
+        videoContainer = new VideoContainer(this, getString(R.string.video_container_id));
+        videoContainer.loadAd(new InterstitialListener() {
+            @Override
+            public void onSuccess() {
+                Log.e("YOUR_TAG", "Ad loaded");
+            }
+
+            @Override
+            public void onFailure(Exception e) {
+                Log.e("YOUR_TAG", "Cannot load interstitial, reason: " + e.getMessage());
+            }
+
+            @Override
+            public void closed() {
+                Log.d("YOUR_TAG", "Interstitial closed");
+            }
+        });
+    }
+}
+```
+
 ## Ads caching configuration
 By default caching allowed for all containers(recommended option).
 If you want to disable ads caching use SdkConfig class as shown below:
@@ -183,7 +254,7 @@ public class SampleApp extends Application {
                         .excludeCachingFor(
                                 getString(R.string.banner_id)
                         ).apply();
-        SmartyAds.init(base);
+        Ads.init(base);
     }
 }
 ```
@@ -199,6 +270,7 @@ In case you got rendering problems(VerifyError) in Preview mode, add `-noverify`
 
 
 ### Contact Us
+
 Repo maintainer: serhii@smartyads.com
 
 Partnership, legal issues, other inquiries: publishers@smartyads.com
