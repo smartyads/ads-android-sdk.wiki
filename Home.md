@@ -262,6 +262,33 @@ To disable caching for separate containers use _SdkConfig.Builder#excludeCaching
 
 To disable caching for all containers use _SdkConfig.Builder#setCacheEnabled(false)_
 
+## Adding targeting params
+Targeting params are data that are provided for the SDK that will improve ad targeting.
+The params are not required and can be provided if your application has such data.
+There are three targeting parameters types:
+ - Gender: male, female, other - user gender
+ - Year of birth - year of a user birthday
+ - Keywords - user interests or intents
+
+Usage:
+```java
+AdContainer adContainer = new InterstitialAdContainer(this, getString(R.string.banner_id));
+...
+UserKeywords userKeywords = new UserKeywords()
+                .addKeywords("interest 1", "interest 2")
+                .addKeywords(Collections.singletonList("interest 3"));
+
+adContainer.addTargetingData(Gender.MALE)
+        .addTargetingData(new YearOfBirth(1990))
+        .addTargetingData(userKeywords);
+
+...
+
+adContainer.loadAd();
+
+```
+
+
 ## Rendering Problems in Android Studio
 In case you got rendering problems(VerifyError) in Preview mode, add `-noverify` VM option to Android Studio:
  * Menu _Help_ -> _Edit Custom VM Options..._
