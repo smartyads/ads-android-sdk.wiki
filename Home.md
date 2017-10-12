@@ -18,7 +18,35 @@ Just a few steps to start:
 6. Please note the _**Placement ID**(e.g., ID#1234)_ below it's title. It will be used later in your code to initialize the ad container.
 
 ## Installation
-* Download aar lib: [ad-container-release.aar](https://github.com/smartyads/ads-android-sdk/tree/master/ad-container)
+* Provide Maven dependency into your Project gradle.build:
+```
+repositories {
+        jcenter()
+        // Smarty Maven dependepcies
+        mavenCentral()
+        mavenLocal()
+        flatDir {
+            dirs '../libs'
+        }
+        maven { url "https://jitpack.io" }
+        maven { url "https://s3.amazonaws.com/moat-sdk-builds" }
+        maven { url "https://dl.bintray.com/smartyads/maven/" }
+
+        maven {
+            url 'https://maven.google.com/'
+            name 'Google'
+        }
+    }
+```
+* Include sdk dependency into your Module gradle.build:
+```
+  compile('com.smartyads:ad-container:0.4.5') {
+    transitive = true
+  }
+```
+* Synchronize project with Gradle files _(Gradle sync)_
+ **OR**
+* Download aar lib from latest release: [ad-container-release.aar](https://github.com/smartyads/ads-android-sdk/releases)
 * In Android studio: File -> New -> New Module and choose Import .jar/.aar Package, press next
 * File name: path to aar
 * File -> Project Structure -> {your_module_tab} -> dependencies and add just imported module as dependency
@@ -31,7 +59,7 @@ Edit your Android manifest to include the following (optional but recommended) p
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />  <!-- Grants the SDK permission to access a more accurate location based on GPS -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- Grants the SDK permission to access approximate location based on cell tower -->
-
+    
 	<!-- your app description -->
 </manifest>
 ```
