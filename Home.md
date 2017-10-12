@@ -45,7 +45,9 @@ repositories {
   }
 ```
 * Synchronize project with Gradle files _(Gradle sync)_
+
  **OR**
+
 * Download aar lib from latest release: [ad-container-release.aar](https://github.com/smartyads/ads-android-sdk/releases)
 * In Android studio: File -> New -> New Module and choose Import .jar/.aar Package, press next
 * File name: path to aar
