@@ -51,6 +51,9 @@ repositories {
 * File name: path to aar
 * File -> Project Structure -> {your_module_tab} -> dependencies and add just imported module as dependency
 
+### Important!
+Enable [Multidex](https://developer.android.com/studio/build/multidex.html) for your app.
+ 
 ## Setup App Permissions (optional)
 Edit your Android manifest to include the following (optional but recommended) permissions:
 ```xml
@@ -268,6 +271,34 @@ public class MainActivity extends AppCompatActivity {
     }
 }
 ```
+
+## Show Native
+To show native you just need to initialize ad container through _Builder_ and call NativeAdContainer#loadAd(loadListener) method as shown in example below. You should give to a Builder all fields that you specified while creating native placement on [**SmartyAds Supply Side Platform**](http://ssp.smartyads.com/login).
+```java
+NativeAdContainer native = NativeAdContainer.Builder(getContext(),
+          getContext().getString(R.string.native_placement_id)) 
+          .setTitleView(myTitleView)
+          .setDescriptionView(myDescriptionView)
+          .setSponsoredTextView(mySponsoredTextView)
+          .setPriceView(myPriceView)
+          .setImageView(myImageView)
+          .setCtaView(myActionButton)
+          // Another specified fields
+          .build();
+native.loadAd(new NativeOnLoadListener() {
+
+      @Override public void onSuccess() {
+        switchLoadingState(false);
+        showResult("success");
+      }
+
+      @Override public void onFailure(Exception e) {
+        switchLoadingState(false);
+        showResult("Failure: " + e.getMessage());
+      }
+    });
+```
+where **R.string.native_placement_id** - your native placement id(see [#important](#important))
 
 ## Ads caching configuration
 By default caching allowed for all containers(recommended option).
