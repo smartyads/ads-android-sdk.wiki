@@ -51,7 +51,7 @@ repositories {
 * File name: path to aar
 * File -> Project Structure -> {your_module_tab} -> dependencies and add just imported module as dependency
 
-### \*Important!
+### \* Important!
 Enable [Multidex](https://developer.android.com/studio/build/multidex.html) for your app.
  
 ## Setup App Permissions (optional)
