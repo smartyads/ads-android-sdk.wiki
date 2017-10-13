@@ -359,7 +359,7 @@ In case you got rendering problems(VerifyError) in Preview mode, add `-noverify`
 
 ### Contact Us
 
-Repo maintainer: serhii@smartyads.com
+Repo maintainer: support@smartyads.com
 
 Partnership, legal issues, other inquiries: publishers@smartyads.com
 
